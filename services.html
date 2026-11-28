@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Services · Lihad Sarder</title>
+  <meta name="description" content="Lihad Sarder pricing. Clear prices for long form YouTube, podcast episodes, Reels and Shorts, and motion and ads. Per video or monthly.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%232B7FFF'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-loading page-inner" data-page="services">
+  <a class="skip-link" href="#plans">Skip to plans</a>
+
+  <div class="bg-scene" aria-hidden="true">
+    <i class="bg-grid"></i><i class="bg-grid-lit"></i>
+    <i class="bg-orb bg-orb-1"></i><i class="bg-orb bg-orb-2"></i><i class="bg-orb bg-orb-3"></i>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor-label">View</span></div>
+
+  <!-- ===== Header ===== -->
+  <header class="header" id="header">
+    <a class="logo" href="index.html" aria-label="Lihad Sarder home">
+      <!-- LOGO PHOTO: replace "L" with <img src="assets/me.jpg" alt=""> to show your face -->
+      <span class="logo-avatar" aria-hidden="true"><img src="assets/me.webp" alt="" width="40" height="40"></span>
+      <span>Lihad</span>&nbsp;<b>Sarder</b>
+    </a>
+    <!-- the page you are on gets a soft pill and a small dot under it.
+         A second pill glides under the mouse when you hover the links. -->
+    <nav class="menu" id="menu" aria-label="Main">
+      <i class="menu-hover" aria-hidden="true"></i>
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="work.html" data-nav="work">Work</a>
+      <a href="services.html" data-nav="services">Services</a>
+      <a href="about.html" data-nav="about">About</a>
+      <a href="start.html" class="menu-cta">Start a project</a>
+    </nav>
+    <a class="btn btn-accent btn-sm header-cta" href="start.html">Start a project <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ===== 1. PRICING HERO ===== -->
+    <section class="p-hero container" id="top" aria-labelledby="p-hero-title">
+      <p class="label hero-label"><span class="rec"></span>Services and pricing</p>
+      <h1 class="hero-title" id="p-hero-title">
+        <span class="line">Simple plans</span>
+        <span class="line">Serious <span class="accent">edits</span></span>
+      </h1>
+      <p class="p-hero-sub">Pick a plan and send your footage. You get a finished edit that is ready to post. No hidden fees. No confusing quotes.</p>
+      <ul class="p-hero-chips" aria-label="Good to know">
+        <li><i></i>Reply within 24h</li>
+        <li><i></i>Revisions included</li>
+        <li><i></i>Half up front and half on delivery</li>
+      </ul>
+      <div class="p-hero-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- ===== WHAT I MAKE: four kinds of work. Each one opens its own prices in the plans below ===== -->
+    <section class="make container" id="make" aria-labelledby="make-title">
+      <div class="sec-head">
+        <div>
+          <p class="label reveal">What I make</p>
+          <h2 id="make-title" class="reveal" style="--d:.08s">Four kinds of <span class="accent">videos</span></h2>
+        </div>
+        <p class="sec-lead reveal" style="--d:.16s">Reels and Shorts come first because that is where most people find you. Everything else is built with the same care.</p>
+      </div>
+      <ol class="make-list">
+        <li class="mk-item reveal"><a href="#plans-short" data-cat="short"><span class="mk-n">01</span><span class="mk-t"><b>Reels and Shorts</b><small>Hook in the first second. Captions and sound that hold the scroll.</small></span><span class="mk-go" aria-hidden="true">↗</span></a></li>
+        <li class="mk-item reveal" style="--d:.06s"><a href="#plans-long" data-cat="long"><span class="mk-n">02</span><span class="mk-t"><b>Long form YouTube</b><small>Full videos with story and pacing and B roll that keep people to the end.</small></span><span class="mk-go" aria-hidden="true">↗</span></a></li>
+        <li class="mk-item reveal" style="--d:.12s"><a href="#plans-podcast" data-cat="podcast"><span class="mk-n">03</span><span class="mk-t"><b>Podcast episodes</b><small>Multi camera cuts with clean audio. Plus shorts cut from every episode.</small></span><span class="mk-go" aria-hidden="true">↗</span></a></li>
+        <li class="mk-item reveal" style="--d:.18s"><a href="#plans-motion" data-cat="motion"><span class="mk-n">04</span><span class="mk-t"><b>Motion and ads</b><small>Animated titles and product films and ads made in After Effects.</small></span><span class="mk-go" aria-hidden="true">↗</span></a></li>
+      </ol>
+    </section>
+
+    <!-- ===== 8. PROCESS — one project laid out on a single sequence.
+         The screen holds still while you scroll: the playhead plays the project from hour 0 to hour 72.
+         Each step is a clip on V1, the audio on A1 fills in behind the playhead,
+         and the panel below tells you what happens in that step. Text lives in js/data.js → window.PROCESS ===== -->
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="pr-pin container">
+        <div class="sec-head pr-head">
+          <div>
+            <p class="label reveal">Process</p>
+            <h2 id="process-title" class="reveal" style="--d:.08s">From raw to <span class="accent">ready</span></h2>
+          </div>
+          <p class="pr-clock reveal" style="--d:.16s" aria-hidden="true"><span>Hour</span><b id="prHour">00</b><span>of 72</span></p>
+        </div>
+
+        <div class="pr-seq reveal" id="prSeq" style="--t:0" aria-hidden="true">
+          <div class="pr-markers" id="prMarkers"></div>
+          <div class="pr-track pr-v"><span class="pr-tl">V1</span><div class="pr-lane" id="prClips"></div></div>
+          <div class="pr-track pr-a"><span class="pr-tl">A1</span><div class="pr-lane"><svg class="pr-wave" id="prWave" preserveAspectRatio="none"></svg></div></div>
+          <div class="pr-ph"><i></i></div>
+        </div>
+
+        <div class="pr-detail" id="prDetail" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ===== 3. PLANS: one tab per kind of video, three plans in each. Prices come from js/data.js → window.PLANS ===== -->
+    <section class="plans container" id="plans" aria-labelledby="plans-title">
+      <div class="sec-head sec-center">
+        <div>
+          <p class="label reveal">Plans</p>
+          <h2 id="plans-title" class="reveal" style="--d:.08s">Pick your <span class="accent">pace</span></h2>
+        </div>
+      </div>
+      <div class="bill cat-tabs reveal" style="--d:.16s" role="tablist" aria-label="Kind of video" id="catTabs"><i class="bill-pill" aria-hidden="true"></i></div>
+      <p class="cat-note" id="catNote"></p>
+      <div class="plans-panel" id="plansGrid" role="tabpanel" aria-labelledby="plans-title"></div>
+      <div class="extras reveal" id="extras"></div>
+      <p class="plans-note reveal">All prices in USD. Every project starts with a free 10 minute call.</p>
+    </section>
+
+    <!-- ===== 4. EVERY PROJECT INCLUDES (moving strip) ===== -->
+    <section class="incl" aria-label="Every project includes">
+      <p class="label incl-label">Every project includes</p>
+      <div class="tools incl-strip"><div class="tools-track" id="inclTrack"></div></div>
+    </section>
+
+    <!-- ===== 6. FAQ ===== -->
+    <section class="faq container" id="faq" aria-labelledby="faq-title">
+      <div class="faq-head">
+        <p class="label reveal">Questions</p>
+        <h2 id="faq-title" class="reveal" style="--d:.08s">Good to <span class="accent">know</span></h2>
+        <p class="sec-lead reveal" style="--d:.16s">Still unsure? Message me. I reply within a day.</p>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+
+    <!-- ===== 7. CONTACT ===== -->
+    <section class="contact container" id="contact" aria-labelledby="contact-title">
+      <!-- CONTACT: email and WhatsApp. Social links live in the footer. -->
+      <div class="contact-card reveal">
+        <div class="cc-main">
+          <p class="label"><span class="cc-dot"></span>Open for new projects</p>
+          <h2 id="contact-title">Got footage?<br>Let's make it <span class="accent">unmissable</span></h2>
+          <p class="contact-sub">Tell me about your project and which plan you like. I usually reply within a day.</p>
+        </div>
+        <div class="cc-actions">
+          <a class="btn btn-accent" href="start.html">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://wa.me/8801311855411" target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="cc-mail" href="mailto:lihadsarder77@gmail.com">lihadsarder77@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <nav class="footer-links" aria-label="Footer">
+        <a href="index.html">Home</a><a href="work.html">Work</a><a href="services.html">Services</a><a href="about.html">About</a><a href="start.html">Start a project</a>
+      </nav>
+      <div class="socials">
+        <a href="https://www.instagram.com/lihad_sarder/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg></a>
+        <a href="https://www.youtube.com/@EditByLihad" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z" class="fill"/></svg></a>
+        <a href="https://www.linkedin.com/in/lihad-sarder-7949b13a2/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+        <a href="https://x.com/Lihad_Sarder" target="_blank" rel="noopener" aria-label="X (Twitter)"><svg viewBox="0 0 24 24"><path class="fill" d="M3.5 3.5h5l4.2 5.9 5.1-5.9h1.9l-6.1 7 6.9 9.9h-5l-4.6-6.4-5.6 6.4H3.4l6.6-7.6z"/></svg></a>
+        <a href="https://wa.me/8801311855411" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-1.5-1-2-2l1-1-1-2z" class="fill"/></svg></a>
+      </div>      <a class="to-top" href="#top" aria-label="Back to top">↑</a>
+    </div>
+    <p class="wordmark" id="wordmark" aria-hidden="true">Lihad Sarder</p>
+    <div class="container footer-bottom">
+      <span>© <span data-year>2026</span> Lihad Sarder</span>
+      <span>End of reel · <span data-tc>00:00:00:00</span></span>
+    </div>
+  </footer>
+
+  <nav class="timeline" id="timeline" aria-label="Page timeline">
+    <span class="tl-tc" data-tc>00:00:00:00</span>
+    <div class="tl-track" id="tlTrack"><div class="tl-head" id="tlHead"></div></div>
+  </nav>
+
+  <script src="js/data.js"></script>
+  <script src="js/pricing.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

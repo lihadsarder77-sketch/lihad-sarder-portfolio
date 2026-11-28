@@ -1,0 +1,13 @@
+# Netlify reads this file. It tells browsers how long they may keep each kind of file,
+# so a second visit (or the next page) does not download everything again.
+# Videos, images and flags: keep 1 day, then quietly check for a newer copy in the background.
+# Styles and scripts: keep 1 hour, so site updates still show up the same day.
+
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/css/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/js/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
