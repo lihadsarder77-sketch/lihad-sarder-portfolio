@@ -928,8 +928,26 @@
   }).observe(abVid);
 
   /* ---------- 13. Scrolling ----------
-     The mouse wheel scrolls the page the normal way, no extra smoothing.
+     A light smooth scroll (Lenis, lerp 0.15): the page glides a little after each wheel tick but stays
+     in your hand. Touch screens keep their own scrolling. Without Lenis the page scrolls normally.
      Buttons and links that jump to a part of the page (#work, timeline clips) land just under the header. */
+  let lenis = null;
+  if (window.Lenis && !reduce) {
+    // lists that scroll on their own (country list, dropdowns, text boxes, the video popup) keep the wheel
+    $$('.dd-pop, .ph-pop, textarea, dialog').forEach(el => el.setAttribute('data-lenis-prevent', ''));
+    lenis = new window.Lenis({ lerp: 0.15, smoothWheel: true });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+    // no page scrolling while the loader, the phone menu or the video popup is open
+    const lock = () => {
+      const stop = body.classList.contains('is-loading') || body.classList.contains('menu-open') || !!$('#player')?.open;
+      stop ? lenis.stop() : lenis.start();
+    };
+    new MutationObserver(lock).observe(body, { attributes: true, attributeFilter: ['class'] });
+    const pl = $('#player');
+    if (pl) new MutationObserver(lock).observe(pl, { attributes: true, attributeFilter: ['open'] });
+    lock();
+  }
+  const goTo = y => lenis ? lenis.scrollTo(Math.max(0, y)) : scrollTo({ top: Math.max(0, y) });
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || a.getAttribute('href').length < 2) return;
@@ -937,10 +955,10 @@
     if (!el) return;
     e.preventDefault();
     const offset = a.getAttribute('href') === '#top' ? 0 : 80;
-    scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset });
+    goTo(el.getBoundingClientRect().top + scrollY - offset);
     history.replaceState(null, '', a.getAttribute('href'));
   });
-  window.__smoothScrollTo = y => scrollTo({ top: Math.max(0, y) });   // used by the timeline clips and buttons
+  window.__smoothScrollTo = goTo;   // used by the timeline clips and buttons
 
   /* ---------- scroll + resize loop ---------- */
   let ticking = false;
