@@ -266,19 +266,26 @@
         `rotateY(${a}deg) translateZ(${R + h * 60}px) ` +
         `rotateX(${(-st.ty * 12 * h).toFixed(2)}deg) rotateY(${(st.tx * 14 * h).toFixed(2)}deg) ` +
         `scale(${1 + h * 0.08})`;
-      el.style.setProperty('--sx', `${50 + st.tx * 50}%`);  // glossy light follows the cursor
-      el.style.setProperty('--sy', `${50 + st.ty * 50}%`);
-      el.style.setProperty('--shine', h.toFixed(3));
-      el.style.filter = `brightness(${bright.toFixed(3)})`;
-      el.style.opacity = s;
-      el.style.zIndex = h > 0.02 ? Math.round(5 + h * 5) : '';
-      // blue glow: smooth for the card facing us, and for the hovered card
+      // only write what changed: every write makes the browser recalculate that card
+      const put = (k, val) => { if (st[k] !== val) { st[k] = val; el.style.setProperty(k, val); } };
+      if (h > 0.001 || st['--shine'] !== '0.000') {           // glossy light follows the cursor (hovered card only)
+        put('--sx', `${(50 + st.tx * 50).toFixed(1)}%`);
+        put('--sy', `${(50 + st.ty * 50).toFixed(1)}%`);
+        put('--shine', h.toFixed(3));
+      }
+      // turned-away cards are darker: a black layer fades in (opacity only, the video is not redrawn)
+      put('--dim', (1 - Math.min(1, bright)).toFixed(2));
+      put('opacity', s.toFixed(3));
+      put('z-index', h > 0.02 ? String(Math.round(5 + h * 5)) : 'auto');
+      // blue glow: the inner border fades smoothly; the outer halo switches on for the front card only
       const t = clamp((facing - 0.9) / 0.1), frontGlow = ease(t);
-      el.style.setProperty('--glow', Math.max(frontGlow * (1 - lift), h).toFixed(3));
-      // reels play by themselves while they face you; the ones turned away rest (keeps it smooth)
+      put('--glow', Math.max(frontGlow * (1 - lift), h).toFixed(2));
+      const front = facing > 0.92 || h > 0.5;
+      if (st.front !== front) { st.front = front; el.classList.toggle('is-front', front); }
+      // only the reels clearly facing you play; the ones turned away rest (keeps it smooth)
       const v = el._v || (el._v = el.querySelector('video') || false);
       if (v) {
-        const on = spread > 0.5 && facing > 0.2;
+        const on = spread > 0.5 && facing > 0.75;
         if (on && !el._on) { el._on = true; v.play().catch(() => {}); }
         else if (!on && el._on && el !== hovered) { el._on = false; v.pause(); }
       }
@@ -384,8 +391,11 @@
       if (video) label.textContent = video.dataset.cursor;
     };
     document.addEventListener('mouseover', e => check(e.target));
-    // when the page scrolls under a still mouse, re-check what is under it
-    addEventListener('scroll', () => check(document.elementFromPoint(x, y)), { passive: true });
+    // when the page scrolls under a still mouse, re-check what is under it (once per frame at most)
+    let sraf = 0;
+    addEventListener('scroll', () => {
+      if (!sraf) sraf = requestAnimationFrame(() => { sraf = 0; check(document.elementFromPoint(x, y)); });
+    }, { passive: true });
   }
 
   /* ---------- 4b. Magnetic buttons ----------
