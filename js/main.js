@@ -168,7 +168,7 @@
     if (rig && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       let mx = 0, my = 0, cx = 0, cy = 0, traf = 0;
       const tilt = () => {
-        cx += (mx - cx) * 0.06; cy += (my - cy) * 0.06;
+        cx += (mx - cx) * 0.2; cy += (my - cy) * 0.2;
         rig.style.setProperty('--ty', `${(cx * 7).toFixed(2)}deg`);
         rig.style.setProperty('--tx', `${(-cy * 4).toFixed(2)}deg`);
         traf = Math.abs(mx - cx) + Math.abs(my - cy) > 0.001 ? requestAnimationFrame(tilt) : 0;
@@ -230,15 +230,15 @@
   function renderReels(now) {
     const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
     // the reels fan open when you scroll down to them (not hidden behind the monitor intro)
-    if (body.classList.contains('loaded') && spread < 1 && reels.getBoundingClientRect().top < innerHeight * 0.92) spread = Math.min(1, spread + dt / 1.6);
+    if (body.classList.contains('loaded') && spread < 1 && reels.getBoundingClientRect().top < innerHeight * 0.92) spread = Math.min(1, spread + dt / 0.7);
     if (!dragging && !reduce) {
       if (!paused) angle -= AUTO * dt;                    // auto-spin stops while hovering
       angle += velocity; velocity *= 0.9;
     }
-    lift += ((hovered ? 1 : 0) - lift) * 0.05;           // smooth 0 → 1 while any reel is hovered
-    // springy follow — small factors = buttery smooth
-    cam.x += (cam.tx - cam.x) * 0.05; cam.y += (cam.ty - cam.y) * 0.05;
-    card.x += (card.tx - card.x) * 0.1; card.y += (card.ty - card.y) * 0.1;
+    lift += ((hovered ? 1 : 0) - lift) * 0.18;           // quick 0 → 1 while any reel is hovered
+    // follows the mouse quickly, so it feels in your hand
+    cam.x += (cam.tx - cam.x) * 0.2; cam.y += (cam.ty - cam.y) * 0.2;
+    card.x += (card.tx - card.x) * 0.3; card.y += (card.ty - card.y) * 0.3;
     const s = 1 - Math.pow(1 - spread, 3);              // eased opening
     const R = radius * s;
     // the camera leans toward the mouse: tilt up/down, slide sideways, shift the vanishing point
@@ -254,9 +254,9 @@
       const st = reelState[i];
       // every reel has its OWN hover amount, so moving between reels cross-fades:
       // the old one eases back while the new one eases forward — no jumps
-      st.h += ((isHover ? 1 : 0) - st.h) * 0.075;
-      st.tx += ((isHover ? card.x : 0) - st.tx) * 0.08;
-      st.ty += ((isHover ? card.y : 0) - st.ty) * 0.08;
+      st.h += ((isHover ? 1 : 0) - st.h) * 0.2;
+      st.tx += ((isHover ? card.x : 0) - st.tx) * 0.25;
+      st.ty += ((isHover ? card.y : 0) - st.ty) * 0.25;
       const h = ease(clamp(st.h));
 
       const base = 0.35 + 0.65 * Math.max(0, facing);
@@ -366,37 +366,26 @@
   layoutReels = measureReels;
   }
 
-  /* ---------- 4. Custom cursor (shows "View" over videos) ---------- */
+  /* ---------- 4. "View" bubble over videos ----------
+     The normal mouse arrow stays (it never lags). Over a video a small "View" bubble sits
+     right on the arrow, moved straight to the mouse position: no catch up, no blur. */
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     const c = $('.cursor'), label = $('.cursor-label');
-    let x = -100, y = -100, cx = -100, cy = -100, first = true;
-    document.documentElement.classList.add('has-cursor');
+    let x = -100, y = -100, raf = 0;
+    const place = () => { raf = 0; c.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
     addEventListener('mousemove', e => {
       x = e.clientX; y = e.clientY;
-      if (first) { cx = x; cy = y; first = false; }      // start where the mouse is, no fly-in
-      c.classList.add('show');
+      if (!raf) raf = requestAnimationFrame(place);
     }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => c.classList.remove('show'));
-    document.documentElement.addEventListener('mouseenter', () => c.classList.add('show'));
-    addEventListener('mousedown', () => c.classList.add('down'));
-    addEventListener('mouseup', () => c.classList.remove('down'));
+    document.documentElement.addEventListener('mouseleave', () => c.classList.remove('big'));
     const check = el => {
       const video = el && el.closest('[data-cursor]');
-      const link = el && el.closest('a, button, [role="button"]');
-      const text = el && el.closest('p, h1, h2, h3, h4, li, .label, .num, .stat-label, .tc');
       c.classList.toggle('big', !!video);
-      c.classList.toggle('link', !video && !!link);
-      c.classList.toggle('text', !video && !link && !!text);
       if (video) label.textContent = video.dataset.cursor;
     };
     document.addEventListener('mouseover', e => check(e.target));
     // when the page scrolls under a still mouse, re-check what is under it
     addEventListener('scroll', () => check(document.elementFromPoint(x, y)), { passive: true });
-    (function loop() {
-      cx += (x - cx) * 0.22; cy += (y - cy) * 0.22;      // smooth follow
-      c.style.transform = `translate(${cx}px, ${cy}px)`;
-      requestAnimationFrame(loop);
-    })();
   }
 
   /* ---------- 4b. Magnetic buttons ----------
@@ -409,7 +398,7 @@
     let magRaf = 0, magLast = 0;
     function magLoop(now) {
       const dt = magLast ? Math.min(3, (now - magLast) / 16.667) : 1; magLast = now;
-      const k = 1 - Math.pow(1 - 0.12, dt);
+      const k = 1 - Math.pow(1 - 0.3, dt);
       let moving = false;
       mags.forEach(m => {
         m.p += (m.pull - m.p) * k;                        // pull strength fades in / out
@@ -845,17 +834,11 @@
     full.hidden = !p.full;
     if (p.full) { full.href = p.full; full.textContent = `Watch full video${p.length ? ` · ${p.length}` : ''} ↗`; }
     player.showModal();
-    // the popup sits above everything (even the custom dot), so bring the normal arrow back
-    document.documentElement.classList.remove('has-cursor');
+    $('.cursor').classList.remove('big');                  // no "View" bubble over the open player
   });
   $('.player-close').addEventListener('click', () => player.close());
   player.addEventListener('click', e => { if (e.target === player) player.close(); });
-  player.addEventListener('close', () => {
-    frame.innerHTML = '';
-    if ($('.cursor').classList.contains('show') || matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-      document.documentElement.classList.add('has-cursor');
-    }
-  });
+  player.addEventListener('close', () => { frame.innerHTML = ''; });
   }
 
   /* ---------- 11. Bottom timeline: scroll = playhead ---------- */
@@ -986,7 +969,7 @@
     if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
       let tx = 0, ty = 0, x = 0, y = 0, raf = 0, inside = false;
       const loop = () => {
-        x += (tx - x) * 0.12; y += (ty - y) * 0.12;     // the light glides after the mouse
+        x += (tx - x) * 0.35; y += (ty - y) * 0.35;     // the light follows the mouse closely
         wordmark.style.setProperty('--mx', `${x.toFixed(1)}px`);
         wordmark.style.setProperty('--my', `${y.toFixed(1)}px`);
         raf = inside || Math.abs(tx - x) + Math.abs(ty - y) > 0.5 ? requestAnimationFrame(loop) : 0;
@@ -1293,7 +1276,7 @@
   if (pgo && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     let gx = 0, gy = 0, tgx = 0, tgy = 0, graf = 0;
     const gLoop = () => {
-      gx += (tgx - gx) * 0.12; gy += (tgy - gy) * 0.12;
+      gx += (tgx - gx) * 0.3; gy += (tgy - gy) * 0.3;
       pgo.style.setProperty('--gx', `${gx.toFixed(2)}px`);
       pgo.style.setProperty('--gy', `${gy.toFixed(2)}px`);
       graf = Math.abs(tgx - gx) + Math.abs(tgy - gy) > 0.05 ? requestAnimationFrame(gLoop) : 0;
@@ -1325,7 +1308,7 @@
     const inner = $('.ab-card-in', abCard);
     let rx = 0, ry = 0, trx = 0, try_ = 0, araf = 0;
     const aLoop = () => {
-      rx += (trx - rx) * 0.1; ry += (try_ - ry) * 0.1;
+      rx += (trx - rx) * 0.25; ry += (try_ - ry) * 0.25;
       inner.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
       inner.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
       araf = Math.abs(trx - rx) + Math.abs(try_ - ry) > 0.02 ? requestAnimationFrame(aLoop) : 0;
@@ -1348,22 +1331,26 @@
   }
 
   /* ---------- 15. Background grid lights up around the mouse ---------- */
-  const bgScene = $('.bg-scene');
-  if (bgScene && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
-    let bx = -999, by = -999, tx = -999, ty = -999, braf = 0;
-    const bgLoop = () => {
-      bx += (tx - bx) * 0.14; by += (ty - by) * 0.14;   // light glides after the mouse
-      bgScene.style.setProperty('--bx', `${bx.toFixed(1)}px`);
-      bgScene.style.setProperty('--by', `${by.toFixed(1)}px`);
-      braf = Math.abs(tx - bx) + Math.abs(ty - by) > 0.5 ? requestAnimationFrame(bgLoop) : 0;
+  const lit = $('.bg-grid-lit');
+  if (lit && matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    // the blue grid inside the spotlight is as big as the screen, lined up with the grey grid
+    const grid = document.createElement('i');
+    lit.appendChild(grid);
+    const scene = lit.parentElement;                       // same box as the grey grid (the scrollbar is already left out)
+    const size = () => { grid.style.width = scene.clientWidth + 'px'; grid.style.height = scene.clientHeight + 'px'; };
+    size(); new ResizeObserver(size).observe(scene);
+    let x = 0, y = 0, raf = 0;
+    const place = () => {
+      raf = 0;
+      lit.style.transform = `translate3d(${x - 240}px, ${y - 240}px, 0)`;   // the spotlight sits on the mouse
+      grid.style.transform = `translate3d(${240 - x}px, ${240 - y}px, 0)`;  // the grid stays still on screen
     };
     addEventListener('mousemove', e => {
-      if (bx < -900) { bx = e.clientX; by = e.clientY; }
-      tx = e.clientX; ty = e.clientY;
-      bgScene.style.setProperty('--bl', '1');
-      if (!braf) braf = requestAnimationFrame(bgLoop);
+      x = e.clientX; y = e.clientY;
+      lit.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(place);
     }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => bgScene.style.setProperty('--bl', '0'));
+    document.documentElement.addEventListener('mouseleave', () => lit.classList.remove('on'));
   }
 
   $$('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
