@@ -1050,10 +1050,11 @@
     phones.forEach(ph => {
       ph.addEventListener('pointerenter', () => { waPhones.classList.add('has-hover'); phones.forEach(o => o.classList.toggle('hot', o === ph)); });
     });
-    waPhones.addEventListener('pointerleave', () => { waPhones.classList.remove('has-hover'); phones.forEach(o => o.classList.remove('hot')); unfocus(); });
+    waPhones.addEventListener('pointerleave', () => { waPhones.classList.remove('has-hover'); phones.forEach(o => o.classList.remove('hot')); if (armed) unfocus(); });   // an outer phone slides out from under the mouse: do not close it then
     // click a phone: it comes to the middle, bigger and lit, the others step back.
     // It goes back to its place when the mouse leaves it (or leaves the phones), on a second click, or with Esc.
-    let focused = null, armed = false;
+    let focused = null, armed = false, settled = 0, px = -1, py = -1;
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
     function unfocus() {
       if (!focused) return;
       focused.classList.remove('focus'); waPhones.classList.remove('has-focus');
@@ -1064,12 +1065,13 @@
         e.stopPropagation();
         if (focused === ph) { unfocus(); return; }
         unfocus();
-        focused = ph; armed = false;
+        focused = ph; armed = false; settled = performance.now() + 1150;   // the slide to the middle takes about 1.1s
         ph.classList.add('focus'); waPhones.classList.add('has-focus');
         // the phone slides away from under the mouse, so only "arm" the auto return once the mouse is on it again
-        setTimeout(() => { if (focused === ph && ph.matches(':hover')) armed = true; }, 700);
+        // check where the mouse really is (the browser's :hover can be stale after the phone moved)
+        setTimeout(() => { const el = document.elementFromPoint(px, py); if (focused === ph && el && ph.contains(el)) armed = true; }, 1200);
       });
-      ph.addEventListener('pointerenter', () => { if (focused === ph) armed = true; });
+      ph.addEventListener('pointerenter', () => { if (focused === ph && performance.now() > settled) armed = true; });
       ph.addEventListener('pointerleave', () => { if (focused === ph && armed) unfocus(); });
     });
     document.addEventListener('click', e => { if (focused && !e.target.closest('.wa-phone')) unfocus(); });
