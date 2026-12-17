@@ -57,6 +57,7 @@ window.PROJECTS = [
   { title: 'Seven survival habits',       category: 'Long form',       format: '16:9', client: 'YouTube video',          featured: false, ...W('survival-habits'), full: DRIVE('1K-C-ZVdvlIaZH5fl_yRwgHRhvzsCRE6T'), length: '15 min' },
   { title: 'I lost 10 lbs of fat',       category: 'Long form',       format: '16:9', client: 'Fitness YouTube',        featured: false, ...W('fat-loss-story'), full: DRIVE('1cPVptNiW-lzrruZ146daUa4vp1kluQow'), length: '14 min' },
   { title: 'Client hunting',             category: 'Podcast',         format: '16:9', client: 'Bangla podcast',         featured: false, bangla: true, ...W('client-hunting-podcast') },
+  { title: 'Algebra made simple',         category: 'Motion Graphics', format: '16:9', client: 'Math course ad',         featured: false, bangla: true, ...W('algebra-course') },
   { title: 'What is our higher self',    category: 'Long form',       format: '16:9', client: 'YouTube video',          featured: false, ...W('higher-self') },
 ];
 
