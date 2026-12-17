@@ -90,6 +90,8 @@ window.WHATSAPP = [
   { img: 'assets/feedback/whatsapp-anthony.jpg?v=3', name: 'Anthony', time: '12:57', bar: '#0b1014' },
   { img: 'assets/feedback/instagram-vanguard.jpg?v=2', name: 'The Vanguard', time: '1:02', bar: '#000' },
   { img: 'assets/feedback/whatsapp-chris.jpg?v=2', name: 'Chris', time: '11:30', bar: '#fff', light: true },
+  { img: 'assets/feedback/whatsapp-lisa.jpg', name: 'Client', time: '10:59', bar: '#0b1014' },
+  { img: 'assets/feedback/whatsapp-nishan.jpg', name: 'Client', time: '9:26', bar: '#0b1014' },
 ];
 
 /* =========================================================

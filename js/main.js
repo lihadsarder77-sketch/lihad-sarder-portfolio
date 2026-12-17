@@ -1019,10 +1019,11 @@
      The first screenshot stands in the middle. Hover a phone: it comes forward with a soft glow. */
   const waPhones = $('#waPhones');
   if (waPhones) {
-    const shots = (window.WHATSAPP || []).filter(s => s.img).slice(0, 3);   // real screenshots only
-    const order = [1, 0, 2].filter(i => shots[i]);                 // left · centre · right
+    const shots = (window.WHATSAPP || []).filter(s => s.img).slice(0, 5);   // real screenshots only
+    const order = [3, 1, 0, 2, 4].filter(i => shots[i]);           // far left · left · centre · right · far right
+    const slots = order.length > 3 ? ['far-left', 'left', 'mid', 'right', 'far-right'] : ['left', 'mid', 'right'];
     waPhones.innerHTML = order.map((i, k) => {
-      const s = shots[i], pos = shots.length === 1 ? 'mid' : ['left', 'mid', 'right'][k];
+      const s = shots[i], pos = shots.length === 1 ? 'mid' : slots[k];
       const name = esc(s.name || 'Client');
       const chat = `<img class="wa-shot" src="${esc(s.img)}" alt="WhatsApp message from ${name}" loading="lazy">`;
       // one iPhone status bar for every phone: time on the left, signal, Wi-Fi and battery on the right
