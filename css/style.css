@@ -917,6 +917,8 @@ body.loaded .reels { opacity: 1; }
 .wa-dot { width: 8px; height: 8px; border-radius: 50%; background: #25d366; box-shadow: 0 0 10px #25d366; }
 .wa-title { margin-top: 16px; font-size: clamp(34px, 4.4vw, 64px); }
 .wa-copy .sec-lead { margin-top: 18px; }
+/* the text box sits over the outer phones: let clicks pass through to them */
+.wa-copy { pointer-events: none; }
 /* three phones: one in front in the middle, two leaning out at the sides.
    The stage has a fixed height so nothing gets cut at the bottom. */
 .wa-phones {
