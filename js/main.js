@@ -379,7 +379,7 @@
   if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
     const c = $('.cursor'), label = $('.cursor-label');
     let x = -100, y = -100, raf = 0;
-    const place = () => { raf = 0; c.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
+    const place = () => { raf = 0; c.style.translate = `${x}px ${y}px`; };   // translate (not transform) so the grow effect never moves it
     addEventListener('mousemove', e => {
       x = e.clientX; y = e.clientY;
       if (!raf) raf = requestAnimationFrame(place);

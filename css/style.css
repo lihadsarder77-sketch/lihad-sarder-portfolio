@@ -161,7 +161,7 @@ body.loaded .loader { clip-path: inset(0 0 100% 0); }
   box-shadow: 0 10px 30px rgba(43, 127, 255, .35);
   display: grid; place-items: center; opacity: 0; scale: .4;
   transition: opacity .18s, scale .22s var(--ease);
-  will-change: transform;
+  will-change: translate;
 }
 .cursor-label { font-size: 13px; font-weight: 900; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
 .cursor.big { opacity: 1; scale: 1; }
