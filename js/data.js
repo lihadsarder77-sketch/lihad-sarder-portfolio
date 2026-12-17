@@ -54,6 +54,7 @@ window.PROJECTS = [
 
   /* ---- wide videos (16:9) ---- */
   { title: 'Founder content by business stage', category: 'Long form', format: '16:9', client: 'Chris',                featured: true,  ...W('founder-content'), full: DRIVE('1e38_9_N0RHYzx9H4YaLQVbTcxpcej16Z'), length: '7 min' },
+  { title: 'Seven survival habits',       category: 'Long form',       format: '16:9', client: 'YouTube video',          featured: false, ...W('survival-habits'), full: DRIVE('1K-C-ZVdvlIaZH5fl_yRwgHRhvzsCRE6T'), length: '15 min' },
   { title: 'I lost 10 lbs of fat',       category: 'Long form',       format: '16:9', client: 'Fitness YouTube',        featured: false, ...W('fat-loss-story'), full: DRIVE('1cPVptNiW-lzrruZ146daUa4vp1kluQow'), length: '14 min' },
   { title: 'Client hunting',             category: 'Podcast',         format: '16:9', client: 'Bangla podcast',         featured: false, bangla: true, ...W('client-hunting-podcast') },
   { title: 'What is our higher self',    category: 'Long form',       format: '16:9', client: 'YouTube video',          featured: false, ...W('higher-self') },
